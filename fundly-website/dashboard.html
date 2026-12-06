@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Dashboard</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenDashboard">
+      <div class="container dashboard-body">
+        <section class="dash-greeting">
+          <p class="greeting-prefix" id="dashGreetingPrefix">Good morning,</p>
+          <h1 class="greeting-name" id="dashGreetingName">Hi, Kim!</h1>
+          <p class="hero-focus-tag" id="dashFocusBadge">Primary Focus: Track Expenses</p>
+        </section>
+
+        <div class="hero-grid">
+          <div class="card balance-white-card">
+            <div class="balance-top-row">
+              <div>
+                <div class="balance-label">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-wallet"/></svg>
+                  <span>Total Balance</span>
+                </div>
+                <div class="balance-amount num" id="dashTotalBalance">₱0</div>
+              </div>
+              <div class="mascot-container">
+                <img src="assets/meetFudly.png" alt="Fudly" class="mascot-img" />
+              </div>
+            </div>
+
+            <div class="income-expense-row">
+              <div class="ie-badge">
+                <div class="icon-tile tint-green">
+                  <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-down-left"/></svg>
+                </div>
+                <div>
+                  <div class="ie-label">Income</div>
+                  <div class="ie-val income-text num" id="dashIncomeAmount">₱0</div>
+                </div>
+              </div>
+              <div class="ie-badge">
+                <div class="icon-tile tint-red">
+                  <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </div>
+                <div>
+                  <div class="ie-label">Expenses</div>
+                  <div class="ie-val expense-text num" id="dashExpensesAmount">₱0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card quick-actions-card">
+            <h2 class="card-title-sm">Quick actions</h2>
+            <div class="hero-quick-buttons">
+              <a class="quick-action" href="forecast.html" id="btnHeaderChart">
+                <span class="icon-tile tint-blue"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trending-up"/></svg></span>
+                <span class="quick-action-text">
+                  <strong>7-Day Forecast &amp; Simulator</strong>
+                  <span>See where your balance is heading</span>
+                </span>
+                <svg class="icon quick-action-chevron" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </a>
+              <button type="button" class="quick-action" id="btnHeaderAi">
+                <span class="icon-tile tint-violet"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+                <span class="quick-action-text">
+                  <strong>Ask AI Affordability Check</strong>
+                  <span>Check a purchase before you buy</span>
+                </span>
+                <svg class="icon quick-action-chevron" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ai-proactive-banner mt-16" id="dashAiSmartBanner">
+          <div class="row-center ai-banner-main">
+            <div class="icon-tile tint-violet">
+              <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-sparkles"/></svg>
+            </div>
+            <div>
+              <div class="ai-banner-title" id="dashAiInsightHeadline">Ask Fudly before you buy</div>
+              <p class="ai-banner-sub" id="dashAiInsightBody">Get a quick check against your budgets, upcoming bills, saving goals and 7-day forecast.</p>
+            </div>
+          </div>
+          <div class="ai-banner-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnBannerAskMouse">Test "₱500 Mouse" Check</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnBannerOpenChat">
+              <span>Open AI Assistant</span>
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <a class="card dash-savings-card clickable mt-16" href="savings.html" id="cardTotalSavings" style="display:block;">
+          <div class="row-between">
+            <div class="row-center">
+              <div class="icon-tile tint-green">
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-piggy-bank"/></svg>
+              </div>
+              <div>
+                <span class="card-title-sm">Total Savings</span>
+                <p class="muted-xs">Combined progress across your active saving goals</p>
+              </div>
+            </div>
+            <span class="savings-pct-label num" id="dashSavingsAmountPercent">₱0 / 0%</span>
+          </div>
+          <div class="progress-track mt-12">
+            <div class="progress-fill green" id="dashSavingsProgressBar" style="width: 0%"></div>
+          </div>
+        </a>
+
+        <div class="kpi-grid-4">
+          <a class="card grid-card clickable" href="budget.html" id="cardMonthlyBudget">
+            <div class="icon-tile tint-blue"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-pie-chart"/></svg></div>
+            <div class="grid-label">Monthly Budget</div>
+            <div class="grid-main-val num" id="dashBudgetTotal">₱0</div>
+            <div class="grid-sub-val orange-text num" id="dashBudgetUsed">₱0 used</div>
+          </a>
+
+          <a class="card grid-card clickable" href="savings.html" id="cardSavingGoals">
+            <div class="icon-tile tint-violet"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-target"/></svg></div>
+            <div class="grid-label">Saving Goals</div>
+            <div class="grid-main-val num" id="dashGoalsActive">0 Active</div>
+            <div class="grid-sub-val green-text num" id="dashGoalsSaved">₱0 saved</div>
+          </a>
+
+          <a class="card grid-card clickable" href="bills.html" id="cardUpcomingBills">
+            <div class="icon-tile tint-amber"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-receipt"/></svg></div>
+            <div class="grid-label">Upcoming Bills</div>
+            <div class="grid-main-val num" id="dashBillsDue">0 Due</div>
+            <div class="grid-sub-val blue-text num" id="dashBillsTotal">₱0 total</div>
+          </a>
+
+          <a class="card grid-card clickable" href="forecast.html" id="cardForecast">
+            <div class="icon-tile tint-green"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
+            <div class="grid-label">7-Day Forecast</div>
+            <div class="grid-main-val num" id="dashForecastDay7Preview">View</div>
+            <div class="grid-sub-val green-text">Projected balance</div>
+          </a>
+        </div>
+
+        <div class="dashboard-two-col">
+          <div class="card section-list-card">
+            <div class="section-header-row">
+              <h3>Upcoming Bills</h3>
+              <a class="btn btn-ghost btn-sm" href="bills.html">See all</a>
+            </div>
+            <div id="rvDashboardBills" class="item-list"></div>
+          </div>
+
+          <div class="card section-list-card">
+            <div class="section-header-row">
+              <h3>Recent Transactions</h3>
+              <a class="btn btn-ghost btn-sm" href="transactions.html">See all</a>
+            </div>
+            <div id="rvDashboardTransactions" class="item-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

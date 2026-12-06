@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fundly — Profile</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenProfile">
+      <div class="page-subheader">
+        <div class="container page-header">
+          <div class="row-center page-header-left">
+            <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </a>
+            <div>
+              <h2 class="page-title">Profile</h2>
+              <p class="page-subtitle">Your details, allowance schedule, AI settings and local data</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container page-body profile-page-container">
+        <div class="profile-hero card">
+          <div class="avatar-circle" id="profileAvatarInitial">K</div>
+          <div>
+            <h2 class="profile-name" id="profileDisplayName">Kim</h2>
+            <p class="profile-school" id="profileDisplaySchool">UCN</p>
+          </div>
+        </div>
+
+        <div class="profile-cards-grid">
+          <div class="card profile-form-card">
+            <div class="card-header-row">
+              <span class="icon-tile tint-green"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-user-round"/></svg></span>
+              <h3 class="card-section-title">Financial Profile</h3>
+            </div>
+
+            <label class="field-label" for="editProfileName">Name</label>
+            <input type="text" id="editProfileName" class="input-field" disabled />
+            <div class="field-error" id="errEditProfileName"></div>
+
+            <label class="field-label" for="editProfileSchool">School or workplace</label>
+            <input type="text" id="editProfileSchool" class="input-field" disabled />
+            <div class="field-error" id="errEditProfileSchool"></div>
+
+            <label class="field-label" for="editProfileAllowance">Allowance or income amount (₱)</label>
+            <input type="text" inputmode="decimal" id="editProfileAllowance" class="input-field num" disabled />
+            <div class="field-error" id="errEditProfileAllowance"></div>
+
+            <div class="allowance-schedule-grid">
+              <div>
+                <label class="field-label" for="spinnerProfileAllowanceFreq">Allowance frequency</label>
+                <select id="spinnerProfileAllowanceFreq" class="input-field" disabled>
+                  <option value="Daily">Daily</option>
+                  <option value="Weekdays (Mon-Fri)">Weekdays (Mon–Fri)</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Bi-Weekly">Bi-Weekly (Every 2 wks)</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="editProfileAllowanceDate">Next allowance date</label>
+                <input type="date" id="editProfileAllowanceDate" class="input-field" disabled />
+              </div>
+            </div>
+            <div class="field-error" id="errEditProfileAllowanceDate"></div>
+
+            <label class="checkbox-row mt-8" for="chkProfileAutoAllowance">
+              <input type="checkbox" id="chkProfileAutoAllowance" disabled />
+              <span>Auto-credit allowance on due date</span>
+            </label>
+
+            <label class="field-label" for="spinnerProfileFocus">Primary focus</label>
+            <select id="spinnerProfileFocus" class="input-field" disabled>
+              <option value="Track Expenses">Track Expenses</option>
+              <option value="Save Money">Save Money</option>
+              <option value="Manage Budget">Manage Budget</option>
+              <option value="Manage Bills">Manage Bills</option>
+            </select>
+
+            <button type="button" id="btnActionProfile" class="btn btn-primary btn-block mt-24">Edit Profile</button>
+          </div>
+
+          <div class="profile-side-stack">
+            <div class="card profile-form-card" id="cardAiSettings">
+              <div class="card-header-row">
+                <span class="icon-tile tint-violet"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-key-round"/></svg></span>
+                <h3 class="card-section-title">AI Settings</h3>
+              </div>
+              <p class="muted-paragraph">Connect Fudly Assistant and Smart Vision receipt scanning using your own API key.</p>
+
+              <div class="key-saved-row hidden" id="geminiKeySavedRow">
+                <span class="badge badge-green">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-circle-check"/></svg>
+                  <span>Key saved</span>
+                </span>
+                <code class="key-mask num" id="geminiKeyMasked"></code>
+              </div>
+
+              <label class="field-label" for="inputGeminiKey">Cloud AI API key</label>
+              <input type="password" id="inputGeminiKey" class="input-field" placeholder="Paste your key" autocomplete="off" spellcheck="false" />
+              <div class="field-error" id="errGeminiKey"></div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveGeminiKey">Save</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnTestGeminiKey">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-wifi"/></svg>
+                  <span>Test connection</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnRemoveGeminiKey">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-trash-2"/></svg>
+                  <span>Remove</span>
+                </button>
+              </div>
+              <div class="settings-status" id="geminiKeyStatus" role="status" aria-live="polite"></div>
+
+              <div class="privacy-note privacy-note-left">
+                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Your key is stored only on this device. Without a key, Fundly runs 100% on-device.</span>
+              </div>
+            </div>
+
+            <div class="card profile-form-card">
+              <div class="card-header-row">
+                <span class="icon-tile tint-blue"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-database"/></svg></span>
+                <h3 class="card-section-title">Data &amp; Privacy</h3>
+              </div>
+              <p class="muted-paragraph" id="profileMlStatsText">
+                All financial records and learned categorizer weights are stored locally on your device.
+              </p>
+              <button type="button" id="btnSeedDemoFromProfile" class="btn btn-secondary btn-block mt-16">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-database"/></svg>
+                <span>Reload Rich Student Demo Data</span>
+              </button>
+              <button type="button" id="btnResetAllData" class="btn btn-danger btn-block mt-12">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-2"/></svg>
+                <span>Reset App Data</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>

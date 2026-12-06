@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Saving Goals</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenSavings">
+      <div class="page-subheader">
+        <div class="container page-header">
+          <div class="row-center page-header-left">
+            <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </a>
+            <div>
+              <h2 class="page-title">Saving Goals</h2>
+              <p class="page-subtitle">Smart saving targets with automatic daily, weekly, monthly, or yearly quota calculation</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSavingsAdd">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>New Goal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="card dark-green-overview-card">
+          <div class="row-between">
+            <div class="row-center">
+              <div class="icon-tile tint-green">
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-piggy-bank"/></svg>
+              </div>
+              <div>
+                <div class="overview-label">Total Savings</div>
+                <div class="overview-amount num" id="savingsOverviewAmount">₱0</div>
+              </div>
+            </div>
+            <span class="chip selected" id="savingsActiveGoalsBadge">0 Active Goals</span>
+          </div>
+        </div>
+
+        <h3 class="subsection-heading">Your Goals</h3>
+        <div id="rvSavingGoals" class="cards-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Create Smart Saving Goal -->
+  <div class="modal-backdrop hidden" id="modalAddGoal">
+    <div class="web-modal" role="dialog" aria-modal="true" aria-labelledby="ttlAddGoal">
+      <div class="modal-header">
+        <h3 class="dialog-title" id="ttlAddGoal">Create Smart Saving Goal</h3>
+        <button type="button" class="close-x btn-icon" data-close="modalAddGoal" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <label class="field-label" for="inputGoalTitle">Goal title</label>
+      <input type="text" id="inputGoalTitle" class="input-field" placeholder="e.g. New Laptop, Emergency Fund" maxlength="80" />
+      <div class="field-error" id="errGoalTitle"></div>
+
+      <label class="field-label" for="inputGoalTarget">Target amount (₱)</label>
+      <input type="text" inputmode="decimal" id="inputGoalTarget" class="input-field num" placeholder="e.g. 15000" />
+      <div class="field-error" id="errGoalTarget"></div>
+
+      <label class="field-label" for="inputGoalCurrent" id="labelGoalInitial">Initial deposit (optional)</label>
+      <input type="text" inputmode="decimal" id="inputGoalCurrent" class="input-field num" placeholder="0.00" />
+      <div class="field-error" id="errGoalCurrent"></div>
+
+      <label class="field-label" for="inputGoalDate">Target date (future date)</label>
+      <input type="date" id="inputGoalDate" class="input-field" />
+      <div class="field-error" id="errGoalDate"></div>
+
+      <label class="field-label" for="spinnerGoalFreq">Saving frequency</label>
+      <select id="spinnerGoalFreq" class="input-field">
+        <option value="Daily">Daily</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Monthly" selected>Monthly</option>
+        <option value="Yearly">Yearly</option>
+      </select>
+
+      <div class="quota-preview-box" id="tvGoalQuotaPreview">Enter a target amount to see your savings quota.</div>
+
+      <div class="dialog-actions">
+        <span></span>
+        <div class="dialog-right-btns">
+          <button type="button" class="btn btn-secondary" data-close="modalAddGoal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCreateGoalConfirm">Create</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Goal Details & Add Funds -->
+  <div class="modal-backdrop hidden" id="modalGoalFunds">
+    <div class="web-modal" role="dialog" aria-modal="true" aria-labelledby="goalFundsTitle">
+      <div class="modal-header">
+        <h3 class="dialog-title" id="goalFundsTitle">Goal Details</h3>
+        <button type="button" class="close-x btn-icon" data-close="modalGoalFunds" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="goal-details-summary" id="goalFundsDetailsText"></div>
+
+      <div id="goalDepositInputWrap">
+        <label class="field-label" for="inputGoalDeposit">Amount to deposit (₱)</label>
+        <input type="text" inputmode="decimal" id="inputGoalDeposit" class="input-field num" placeholder="0.00" />
+        <div class="field-error" id="errGoalDeposit"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost-danger btn-sm" id="btnDeleteGoal">
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-trash-2"/></svg>
+          <span>Delete &amp; Refund</span>
+        </button>
+        <div class="dialog-right-btns">
+          <button type="button" class="btn btn-secondary" data-close="modalGoalFunds">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnConfirmGoalDeposit">Deposit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/savings.js"></script>
+</body>
+</html>

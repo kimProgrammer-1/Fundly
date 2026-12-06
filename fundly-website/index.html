@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Get Started</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="viewProfileSetup" class="onboarding-page">
+    <div class="onboarding-container">
+      <div class="onboarding-hero">
+        <div class="brand-logo-lg">
+          <span class="brand-mark-img"><img src="assets/meetFudly.png" alt="" /></span>
+          <span>FUNDLY</span>
+        </div>
+        <h1 class="onboarding-title">Your money, made simple.</h1>
+        <p class="onboarding-subtitle">
+          Set up your local profile to build better financial habits. Expense categorization, receipt scanning and the 7-day forecast run on your device. The Fudly assistant is powered by Gemini when you are online, with an on-device fallback.
+        </p>
+
+        <div class="onboarding-mascot-Showcase">
+          <div class="mascot-frame">
+            <img src="assets/meetFudly.png" alt="Fudly" class="mascot-img" />
+          </div>
+          <ul class="onboarding-ai-badges">
+            <li class="ai-feature-pill">
+              <span class="icon-tile tint-green"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-scan-line"/></svg></span>
+              <span>On-device receipt scanner (WASM)</span>
+            </li>
+            <li class="ai-feature-pill">
+              <span class="icon-tile tint-blue"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+              <span>On-device Trigram + Naive Bayes categorizer</span>
+            </li>
+            <li class="ai-feature-pill">
+              <span class="icon-tile tint-violet"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+              <span>Assistant powered by Gemini, with offline fallback</span>
+            </li>
+            <li class="ai-feature-pill">
+              <span class="icon-tile tint-amber"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trending-up"/></svg></span>
+              <span>On-device 7-day forecast and what-if simulator</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card onboarding-form-card">
+        <div class="row-between">
+          <h2 class="card-section-title">A little about you</h2>
+          <button type="button" id="btnLoadSampleData" class="btn btn-ghost btn-sm">
+            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-database"/></svg>
+            <span>Load Full Student Demo</span>
+          </button>
+        </div>
+
+        <label class="field-label" for="inputName">Name</label>
+        <input type="text" id="inputName" class="input-field" placeholder="Kim" maxlength="80" />
+        <div class="field-error" id="errInputName"></div>
+
+        <label class="field-label" for="inputSchool">School or workplace</label>
+        <input type="text" id="inputSchool" class="input-field" placeholder="UCN" maxlength="80" />
+        <div class="field-error" id="errInputSchool"></div>
+
+        <label class="field-label" for="inputAllowance">Allowance or income amount (₱)</label>
+        <input type="text" inputmode="decimal" id="inputAllowance" class="input-field num" placeholder="e.g. 1500" />
+        <div class="field-error" id="errInputAllowance"></div>
+
+        <div class="allowance-schedule-grid">
+          <div>
+            <label class="field-label" for="spinnerAllowanceFreq">How often?</label>
+            <select id="spinnerAllowanceFreq" class="input-field">
+              <option value="Daily">Daily</option>
+              <option value="Weekdays (Mon-Fri)">Weekdays (Mon–Fri)</option>
+              <option value="Weekly" selected>Weekly</option>
+              <option value="Bi-Weekly">Bi-Weekly (Every 2 wks)</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="inputAllowanceDate">Next allowance date</label>
+            <input type="date" id="inputAllowanceDate" class="input-field" />
+          </div>
+        </div>
+        <div class="field-error" id="errInputAllowanceDate"></div>
+
+        <label class="checkbox-row mt-8" for="chkAutoAllowance">
+          <input type="checkbox" id="chkAutoAllowance" checked />
+          <span>Automatically add allowance to balance on due date</span>
+        </label>
+
+        <h3 class="focus-heading">What would you like to focus on?</h3>
+        <div class="focus-grid">
+          <button type="button" class="focus-chip selected" data-focus="Track Expenses">
+            <span class="chip-check"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span>Track Expenses</span>
+          </button>
+          <button type="button" class="focus-chip" data-focus="Save Money">
+            <span class="chip-check"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span>Save Money</span>
+          </button>
+          <button type="button" class="focus-chip" data-focus="Manage Budget">
+            <span class="chip-check"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span>Manage Budget</span>
+          </button>
+          <button type="button" class="focus-chip" data-focus="Manage Bills">
+            <span class="chip-check"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span>Manage Bills</span>
+          </button>
+        </div>
+
+        <div class="privacy-note">
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg>
+          <span>Your profile stays on this device. Fundly never asks for a password.</span>
+        </div>
+
+        <button type="button" id="btnGetStarted" class="btn btn-primary btn-lg btn-block btn-large">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/pages/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Monthly Budget</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenBudget">
+      <div class="page-subheader">
+        <div class="container page-header">
+          <div class="row-center page-header-left">
+            <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </a>
+            <div>
+              <h2 class="page-title">Monthly Budget</h2>
+              <p class="page-subtitle">Tracks current-month spending against category limits</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnBudgetAdd">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>Category</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="card dark-green-overview-card">
+          <div class="row-center">
+            <div class="icon-tile tint-blue">
+              <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-pie-chart"/></svg>
+            </div>
+            <div>
+              <div class="overview-label">Total Monthly Budget</div>
+              <div class="overview-amount num" id="budgetTotalLimit">₱0</div>
+            </div>
+          </div>
+          <div class="progress-track mt-16">
+            <div class="progress-fill green" id="budgetTotalProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="row-between mt-8">
+            <span class="orange-bold-sm num" id="budgetTotalSpent">₱0 spent</span>
+            <span class="white-bold-sm num" id="budgetTotalRemaining">₱0 remaining</span>
+          </div>
+        </div>
+
+        <h3 class="subsection-heading">Category Breakdown</h3>
+        <div id="rvBudgetCategories" class="cards-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Category Spent & Incoming Breakdown -->
+  <div class="modal-backdrop hidden" id="modalBudgetDetails">
+    <div class="web-modal budget-details-modal" role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+      <div class="modal-header">
+        <div class="row-center min-w-0">
+          <span class="icon-tile tint-blue" id="bdIconTile"></span>
+          <div class="min-w-0">
+            <h3 class="dialog-title" id="bdTitle">Category Breakdown</h3>
+            <p class="muted-xs" id="bdMonthBadge">Current Month</p>
+          </div>
+        </div>
+        <button type="button" class="close-x btn-icon" data-close="modalBudgetDetails" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <!-- 4-Stat Summary Grid -->
+      <div class="bd-stats-grid mt-16">
+        <div class="bd-stat-box">
+          <span class="bd-stat-label">Limit</span>
+          <strong class="bd-stat-val num" id="bdLimitVal">₱0</strong>
+        </div>
+        <div class="bd-stat-box">
+          <span class="bd-stat-label">Spent</span>
+          <strong class="bd-stat-val expense-text num" id="bdSpentVal">₱0</strong>
+        </div>
+        <div class="bd-stat-box">
+          <span class="bd-stat-label">Incoming</span>
+          <strong class="bd-stat-val income-text num" id="bdIncomingVal">₱0</strong>
+        </div>
+        <div class="bd-stat-box">
+          <span class="bd-stat-label">Remaining</span>
+          <strong class="bd-stat-val num" id="bdRemainingVal">₱0</strong>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-12">
+        <div class="progress-track">
+          <div class="progress-fill green" id="bdProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="row-between mt-4">
+          <span class="muted-xs" id="bdStatusText">0% of limit used</span>
+          <span class="muted-xs num" id="bdUpcomingNote"></span>
+        </div>
+      </div>
+
+      <!-- Filter Tabs: All / Spent / Incoming -->
+      <div class="filter-chip-row mt-16" role="group" aria-label="Filter category activity">
+        <button type="button" class="chip selected" data-bd-tab="ALL" id="bdTabAll">All</button>
+        <button type="button" class="chip" data-bd-tab="SPENT" id="bdTabSpent">Spent</button>
+        <button type="button" class="chip" data-bd-tab="INCOMING" id="bdTabIncoming">Incoming</button>
+      </div>
+
+      <!-- Breakdown List -->
+      <div class="bd-list-wrap mt-12" id="bdList"></div>
+
+      <!-- Footer Actions -->
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnBdEditLimit">
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-pencil"/></svg>
+          <span>Edit Limit</span>
+        </button>
+        <div class="dialog-right-btns">
+          <button type="button" class="btn btn-primary btn-sm" id="btnBdAddTx">
+            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>Add Transaction</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Budget Category -->
+  <div class="modal-backdrop hidden" id="modalBudgetCategory">
+    <div class="web-modal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-header">
+        <h3 class="dialog-title" id="budgetModalTitle">Add Monthly Budget</h3>
+        <button type="button" class="close-x btn-icon" data-close="modalBudgetCategory" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div id="budgetCategorySelectWrap">
+        <label class="field-label" for="spinnerBudgetCategory">Expense category</label>
+        <select id="spinnerBudgetCategory" class="input-field"></select>
+      </div>
+      <label class="field-label" for="inputBudgetLimit">Monthly limit (₱)</label>
+      <input type="text" inputmode="decimal" id="inputBudgetLimit" class="input-field num" placeholder="e.g. 2500" />
+      <div class="field-error" id="errBudgetLimit"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost-danger btn-sm hidden" id="btnDeleteBudgetCategory">
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-trash-2"/></svg>
+          <span>Delete</span>
+        </button>
+        <div class="dialog-right-btns">
+          <button type="button" class="btn btn-secondary" data-close="modalBudgetCategory">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveBudgetCategory">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/budget.js"></script>
+</body>
+</html>

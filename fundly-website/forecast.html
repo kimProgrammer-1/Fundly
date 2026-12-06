@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — 7-Day Forecast</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenForecast">
+      <section class="page-subheader">
+        <div class="container">
+          <div class="page-header">
+            <div class="row-center page-header-left">
+              <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </a>
+              <div>
+                <h2 class="page-title">7-Day Forecast</h2>
+                <p class="page-subtitle">On-device day-of-week habit model, scheduled bills and a what-if simulator</p>
+              </div>
+            </div>
+            <div class="forecast-mode-toggle" role="group" aria-label="Forecast mode">
+              <button type="button" class="mode-btn active" id="btnForecastModeML">
+                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-cpu"/></svg>
+                <span>ML Habit Prediction</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnForecastModeRules">
+                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-calendar"/></svg>
+                <span>Scheduled Bills Only</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container page-body">
+        <div class="forecast-top-cards">
+          <div class="card stat-card">
+            <span class="icon-tile tint-green"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+            <div>
+              <div class="fg-label">Current Balance</div>
+              <div class="fg-val num" id="forecastCurrentBalance">₱0</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <span class="icon-tile tint-blue"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trending-up"/></svg></span>
+            <div>
+              <div class="fg-label">Projected (Day 7)</div>
+              <div class="fg-val num" id="forecastProjectedDay7">₱0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card what-if-simulator-card mt-16">
+          <div class="row-center">
+            <div class="icon-tile tint-violet">
+              <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-flask-conical"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title-sm">What-If Purchase Simulator</h3>
+              <p class="muted-xs">Test a hypothetical expense against your 7-day projection</p>
+            </div>
+          </div>
+          <div class="what-if-controls">
+            <div>
+              <label class="field-label" for="inputWhatIfTitle">Item</label>
+              <input type="text" id="inputWhatIfTitle" class="input-field" placeholder="Item (e.g. Mouse)" value="Gaming Mouse" />
+            </div>
+            <div>
+              <label class="field-label" for="inputWhatIfAmount">Amount</label>
+              <div class="currency-input-wrap">
+                <span class="peso-prefix">₱</span>
+                <input type="text" inputmode="decimal" id="inputWhatIfAmount" class="num" placeholder="500" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="selectWhatIfDay">When</label>
+              <select id="selectWhatIfDay" class="input-field">
+                <option value="0">Today</option>
+                <option value="1">Day 1</option>
+                <option value="2">Day 2</option>
+                <option value="3">Day 3</option>
+                <option value="4">Day 4</option>
+                <option value="5">Day 5</option>
+                <option value="6">Day 6</option>
+              </select>
+            </div>
+            <div class="what-if-buttons">
+              <button type="button" class="btn btn-primary" id="btnApplyWhatIf">Simulate</button>
+              <button type="button" class="btn btn-secondary hidden" id="btnClearWhatIf">Clear</button>
+            </div>
+          </div>
+          <div class="field-error" id="errWhatIf"></div>
+          <div class="what-if-result hidden" id="whatIfResult" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card ml-forecast-insight-card mt-16">
+          <div class="insight-header">
+            <span class="insight-title-wrap">
+              <span class="icon-tile icon-tile-sm tint-blue"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+              <span>On-device habit analysis</span>
+            </span>
+            <span class="badge" id="mlForecastConfidence">High Confidence</span>
+          </div>
+          <p id="mlForecastExplanation">Analyzing your historical weekday and weekend spending patterns...</p>
+        </div>
+
+        <div class="forecast-two-col mt-16">
+          <div>
+            <div class="card forecast-section-card">
+              <div class="row-between flex-wrap">
+                <div class="section-caps-header">Projected balance</div>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="dot-purple"></i> ML Projection</span>
+                  <span class="legend-item hidden" id="legendWhatIf"><i class="dot-dashed"></i> What-If Curve</span>
+                </div>
+              </div>
+              <div class="canvas-wrapper">
+                <canvas id="forecastChartView" width="600" height="230"></canvas>
+              </div>
+              <div class="row-between mt-8">
+                <span class="muted-sm num" id="forecastLowLabel">Low: ₱0</span>
+                <span class="muted-sm num" id="forecastHighLabel">High: ₱0</span>
+              </div>
+            </div>
+
+            <div class="card forecast-section-card mt-16">
+              <div class="section-caps-header">7-day summary</div>
+              <div class="summary-line mt-12"><span>Projected Expenses</span><strong class="expense-text num" id="forecastTotalProjectedExpenses">₱0</strong></div>
+              <div class="summary-line mt-8"><span>Expected Income</span><strong class="income-text num" id="forecastTotalExpectedIncome">₱0</strong></div>
+              <div class="summary-line mt-8"><span>Net Change</span><strong id="forecastNetChange">₱0</strong></div>
+            </div>
+          </div>
+
+          <div class="card forecast-section-card">
+            <div class="section-caps-header">Daily breakdown</div>
+            <div id="containerDailyBreakdown" class="item-list mt-8"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/forecast.js"></script>
+</body>
+</html>

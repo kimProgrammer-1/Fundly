@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Upcoming Bills</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenBills">
+      <div class="page-subheader">
+        <div class="container page-header">
+          <div class="row-center page-header-left">
+            <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </a>
+            <div>
+              <h2 class="page-title">Upcoming Bills</h2>
+              <p class="page-subtitle">Recurring bills advance to their next cycle automatically when marked as paid</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnBillsAdd">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>Add Bill</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="card bills-summary-card">
+          <div class="row-center">
+            <div class="icon-tile tint-amber">
+              <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-receipt"/></svg>
+            </div>
+            <div>
+              <div class="summary-sub">Total Due This Month</div>
+              <div class="summary-big num" id="billsTotalDue">₱0</div>
+            </div>
+          </div>
+          <span class="chip selected" id="billsCountDue">0 Due</span>
+        </div>
+
+        <div class="filter-chip-row mt-16" role="group" aria-label="Filter bills">
+          <button type="button" class="chip selected" id="filterBillsUpcoming">Upcoming</button>
+          <button type="button" class="chip" id="filterBillsPaid">Paid</button>
+        </div>
+
+        <div class="card list-card mt-16" id="rvAllBills"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Add Bill -->
+  <div class="modal-backdrop hidden" id="sheetAddBill">
+    <div class="web-modal" role="dialog" aria-modal="true" aria-labelledby="ttlAddBill">
+      <div class="modal-header">
+        <h3 class="sheet-title" id="ttlAddBill">Add Bill</h3>
+        <button type="button" class="close-x btn-icon" data-close="sheetAddBill" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <label class="field-label" for="inputBillName">Bill or subscription name</label>
+      <input type="text" id="inputBillName" class="input-field" placeholder="e.g. Internet, Electricity, Netflix" maxlength="80" />
+      <div class="field-error" id="errBillName"></div>
+
+      <label class="field-label" for="inputBillAmount">Amount</label>
+      <div class="currency-input-wrap">
+        <span class="peso-prefix">₱</span>
+        <input type="text" inputmode="decimal" id="inputBillAmount" class="num" placeholder="0.00" />
+      </div>
+      <div class="field-error" id="errBillAmount"></div>
+
+      <label class="field-label" for="inputBillDueDate">Due date</label>
+      <input type="date" id="inputBillDueDate" class="input-field" />
+      <div class="field-error" id="errBillDueDate"></div>
+
+      <label class="field-label" for="spinnerBillCycle">Billing cycle</label>
+      <select id="spinnerBillCycle" class="input-field">
+        <option value="Monthly">Monthly</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Yearly">Yearly</option>
+        <option value="One-time">One-time</option>
+      </select>
+
+      <label class="field-label" for="spinnerBillCategory">Category</label>
+      <select id="spinnerBillCategory" class="input-field">
+        <option value="Utilities">Utilities</option>
+        <option value="Subscriptions">Subscriptions</option>
+        <option value="Rent">Rent</option>
+        <option value="Tuition">Tuition</option>
+        <option value="Bills">Bills</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="button" id="btnSaveBill" class="btn btn-primary btn-block mt-24">Save Bill</button>
+    </div>
+  </div>
+
+  <!-- Modal: Bill Details -->
+  <div class="modal-backdrop hidden" id="sheetBillDetails">
+    <div class="web-modal center-modal" role="dialog" aria-modal="true" aria-labelledby="detailBillName">
+      <div class="w-100 row-between">
+        <span></span>
+        <button type="button" class="close-x btn-icon" data-close="sheetBillDetails" aria-label="Close">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="detail-icon-circle icon-tile icon-tile-lg tint-amber">
+        <svg class="icon" width="32" height="32" aria-hidden="true"><use href="#i-receipt"/></svg>
+      </div>
+      <h3 class="detail-bill-name" id="detailBillName">Bill</h3>
+      <div class="detail-bill-amount num" id="detailBillAmount">₱0</div>
+      <span class="chip selected mt-8" id="detailBillStatusBadge">Upcoming (Unpaid)</span>
+
+      <div class="detail-info-box">
+        <div class="detail-row"><span>Due Date</span><strong id="detailBillDueDate">-</strong></div>
+        <div class="detail-row"><span>Billing Cycle</span><strong id="detailBillCycle">Monthly</strong></div>
+        <div class="detail-row"><span>Category</span><strong id="detailBillCategory">Utilities</strong></div>
+      </div>
+
+      <div id="payDateWrap" class="w-100 text-left mt-8">
+        <label class="field-label" for="inputBillPayDate">Payment date (supports backdating)</label>
+        <input type="date" id="inputBillPayDate" class="input-field" />
+      </div>
+      <div class="field-error w-100 text-left" id="errBillPayAction"></div>
+
+      <button type="button" id="btnMarkBillPaid" class="btn btn-primary btn-block mt-16">Mark as Paid</button>
+      <button type="button" id="btnDeleteBill" class="btn btn-danger btn-block mt-8">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-2"/></svg>
+        <span>Delete Bill</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/bills.js"></script>
+</body>
+</html>

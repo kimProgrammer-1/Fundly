@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundly — Transactions</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <div id="appNavbar"></div>
+
+    <main class="web-page" id="screenTransactions">
+      <div class="page-subheader">
+        <div class="container page-header">
+          <div class="row-center page-header-left">
+            <a class="btn-icon" href="dashboard.html" aria-label="Go back">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </a>
+            <div>
+              <h2 class="page-title">Transactions</h2>
+              <p class="page-subtitle">Click any transaction to inspect or safely delete it</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnTxAdd">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>Add</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="filter-chip-row" role="group" aria-label="Filter transactions">
+          <button type="button" class="chip selected" data-tx-filter="ALL" id="filterAll">All</button>
+          <button type="button" class="chip" data-tx-filter="INCOME" id="filterIncome">Income</button>
+          <button type="button" class="chip" data-tx-filter="EXPENSE" id="filterExpenses">Expenses</button>
+        </div>
+
+        <div class="card list-card mt-16" id="rvAllTransactions"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ai/ml-categorizer.js"></script>
+  <script src="js/ai/forecast-engine.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/ai/receipt-scanner.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/components/add-tx-modal.js"></script>
+  <script src="js/components/ai-chat-modal.js"></script>
+  <script src="js/pages/transactions.js"></script>
+</body>
+</html>

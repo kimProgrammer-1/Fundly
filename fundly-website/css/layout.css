@@ -1,0 +1,41 @@
+#appNavbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.web-navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-5); }
+.navbar-top { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.navbar-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: var(--r-md); }
+.brand-icon-circle {
+  width: 36px; height: 36px; border-radius: 10px; background: var(--brand-50);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.brand-icon-circle img { width: 30px; height: 30px; object-fit: contain; }
+.brand-name { font-size: var(--fs-md); font-weight: 800; color: var(--brand-700); letter-spacing: 0.08em; }
+.on-device-tag { background: var(--gray-100); color: var(--gray-600); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--r-full); }
+.navbar-actions { display: flex; align-items: center; gap: var(--s-2); }
+
+.navbar-links { display: flex; align-items: center; gap: 4px; height: 52px; overflow-x: auto; scrollbar-width: none; }
+.navbar-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: var(--s-2); height: 36px; padding: 0 var(--s-3);
+  border-radius: var(--r-full); font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); white-space: nowrap;
+}
+.nav-link:hover { background: var(--gray-100); color: var(--text); }
+.nav-link.active { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+.nav-label-short { display: none; }
+
+.page-subheader { background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--s-5) 0; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+.page-header-left { min-width: 0; flex: 1 1 280px; }
+.page-title { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.page-subtitle { font-size: var(--fs-sm); color: var(--text-2); }
+.page-body { padding-top: var(--s-5); padding-bottom: var(--s-7); }
+.subsection-heading { margin: var(--s-6) 0 var(--s-3); font-size: var(--fs-md); font-weight: 650; }     
